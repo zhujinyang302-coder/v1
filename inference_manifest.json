@@ -1,0 +1,86 @@
+{
+  "schema": "aic2026-yolo26-v19-smallpos-scale-aware-inference",
+  "created_at": "2026-10-29T19:26:01+0800",
+  "checkpoint": {
+    "path": "/root/autodl-tmp/yolo26xv21_mmstem/runs/full/phaseB_full49/weights/last.pt",
+    "sha256": "754352406a5e8cf992b6083f0d7294f0ea9e7e01509ff132a39e217e44dcf746",
+    "bytes": 118494757,
+    "stem_type": "MultiModalStem",
+    "first_conv_channels": 5,
+    "yaml_channels": 5,
+    "depth_to_bgri_norm_ratio": 1.0992612260452006e-05,
+    "depth_ratio_gate": "0 < ratio <= 0.010001"
+  },
+  "ultralytics": "8.4.134",
+  "torch": "2.12.1+cu130",
+  "device": "NVIDIA GeForce RTX 4080 SUPER",
+  "test_images": 1000,
+  "channels": [
+    "blue",
+    "green",
+    "red",
+    "infrared_gray",
+    "inverse_depth_u8"
+  ],
+  "depth_used": "5th channel; non-zero 0.1% init and <=1% trained stem cap; inverse-depth u8",
+  "calibration": false,
+  "model_ensemble": false,
+  "protocol": {
+    "imgsz": 1280,
+    "conf": 0.65,
+    "per_view_class_nms_iou": 0.65,
+    "hflip_tta": true,
+    "same_class_pair_iou": 0.55,
+    "paired_box": "confidence_weighted_mean",
+    "paired_score": "arithmetic_mean",
+    "unmatched_boxes": "retained",
+    "high_resolution_gate": {
+      "min_width": 1600,
+      "min_height": 900
+    },
+    "high_resolution_views": [
+      "global",
+      "global_hflip",
+      "left_1200",
+      "right_1200"
+    ],
+    "low_resolution_views": [
+      "global",
+      "global_hflip"
+    ],
+    "tile_width": 1200,
+    "tile_ownership": "box centre split at image centre",
+    "global_tile_match_iou": 0.55,
+    "global_tile_box": "confidence_weighted_mean",
+    "global_tile_score": "maximum",
+    "final_class_nms_iou": 0.65,
+    "global_top": 100
+  },
+  "counts": {
+    "boxes": 10351,
+    "empty_images": 33,
+    "images_at_top100": 2
+  },
+  "diagnostics": {
+    "original": 8909,
+    "flipped": 8910,
+    "tta_paired": 7935,
+    "tta_unpaired": 1949,
+    "global_after_nms": 9786,
+    "highres_images": 933,
+    "lowres_images": 67,
+    "tile_views": 1866,
+    "tile_raw": 11213,
+    "tile_owned": 8329,
+    "scale_paired": 7698,
+    "scale_unmatched_global": 2088,
+    "scale_unmatched_tile": 631,
+    "after_final_nms": 10369,
+    "selected": 10351
+  },
+  "package": {
+    "path": "/root/autodl-tmp/phaseB_infer_out/submission_v21_smallpos_p3_g005_tiles_c0.65.zip",
+    "sha256": "4ed1b9fe50c124e3a67d8e3c4a120064bc7fd997d12d31b462927f17e56e5ce4",
+    "bytes": 379613
+  }
+}
